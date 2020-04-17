@@ -9,8 +9,7 @@
  
  ## Architecture
  
- This .Net core service is built on clean architecture principles. Thanks to this video by Jason Taylor on Clean 
- Architecture with ASP.NET Core 3.0 - Jason Taylor - NDC Sydney 2019
+ This .Net core service is built on clean architecture principles. Thanks to this video by Jason Taylor on [Clean   Architecture with ASP.NET Core 3.0 - Jason Taylor - NDC Sydney 2019](https://www.youtube.com/watch?v=5OtUm1BLmG0)  
  
  ## Specifications 
  
