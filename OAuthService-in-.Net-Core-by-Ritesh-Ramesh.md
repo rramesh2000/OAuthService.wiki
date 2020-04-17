@@ -1,12 +1,16 @@
 ## About OAuth Service  
  
- OAuth Service is an open source OAuth 2.0 service prototype written in .Net Core v3. This is written and maintained by Ritesh Ramesh. The aim of this project is to allow .Net developers and architects to use as a prototype for in house implementations of OAuth services. Contributions suggestions and ideas are all welcome please see contributions section to actively contribute.
+ OAuth Service is an open source OAuth 2.0 service prototype written in .Net Core v3. This is written and maintained by 
+ Ritesh Ramesh. The aim of this project is to allow .Net developers and architects to use as a prototype for in house 
+ implementations of OAuth services. Contributions suggestions and ideas are all welcome please see contributions section 
+ to actively contribute.
 
- You can use this service to secure REST API resources, SOAP based webservice and web applications.   
+ You can use this service to secure REST API resources, SOAP based web service and web applications.   
  
  ## Architecture
  
- This .Net core service is built on clean architecture principles.
+ This .Net core service is built on clean architecture principles. Thanks to this video by Jason Taylor on Clean 
+ Architecture with ASP.NET Core 3.0 - Jason Taylor - NDC Sydney 2019
  
  ## Specifications 
  
