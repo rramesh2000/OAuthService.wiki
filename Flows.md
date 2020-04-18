@@ -60,13 +60,11 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
 		Description: Using this API you can verify if a token is still valid.  
 	
 	
- ##  Other flows   
+##  Other flows   
 
+### Refresh Token          
 
- ###  Refresh Token  (https://tools.ietf.org/html/rfc6749#page-6)
-  
-
-  +--------+                                           +---------------+
+` +--------+                                           +---------------+
   |        |--(A)------- Authorization Grant --------->|               |
   |        |                                           |               |
   |        |<-(B)----------- Access Token -------------|               |
@@ -85,9 +83,7 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
   |        |--(G)----------- Refresh Token ----------->|               |
   |        |                                           |               |
   |        |<-(H)----------- Access Token -------------|               |
-  +--------+           & Optional Refresh Token        +---------------+
- 
- 
+  +--------+           & Optional Refresh Token        +---------------+`
  Usage : (POST) {host}/api/token/refresh   
  Description: Using this API you can provide an existing refresh token and retrieve a new refresh token and access token.  
  Only one Refresh Token is issued per user at any given time.   
