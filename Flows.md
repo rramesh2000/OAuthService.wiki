@@ -28,7 +28,7 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
         (as shown), or preferably indirectly via the authorization
         server as an intermediary.   
 
-		Usage: (POST) {host}/api/register    
+		Usage: (POST) {host}/api/register/user    
 		Description: Using this API you can register new users. This API accepts a username and password then returns a full User.  
 
 
