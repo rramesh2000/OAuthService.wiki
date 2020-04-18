@@ -1,4 +1,4 @@
-## OAuth 2.0 flows  
+##  OAuth 2.0 flows  
 
 Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
 
@@ -21,7 +21,7 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
      +--------+                               +---------------+
 
 
-   ### Register User   
+  ###  Register User   
 	  
   (A)  	The client requests authorization from the resource owner.  The
         authorization request can be made directly to the resource owner
@@ -40,7 +40,7 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
         client to request authorization and the types supported by the
         authorization server.
 
-	### Login User   
+###  Login User   
 		
    (C)  The client requests an access token by authenticating with the
         authorization server and presenting the authorization grant.
@@ -58,11 +58,9 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
 		Usage : (POST) {host}/api/token/verify  
 		Description: Using this API you can verify if a token is still valid.  
 		
-		
-	## Other flows 
+ ##  Other flows 
 
-  
- ### Refresh Token   (https://tools.ietf.org/html/rfc6749#page-6)
+ ###  Refresh Token   (https://tools.ietf.org/html/rfc6749#page-6)
  
  +--------+                                           +---------------+
   |        |--(A)------- Authorization Grant --------->|               |
@@ -90,7 +88,7 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
  Description: Using this API you can provide an existing refresh token and retrieve a new refresh token and access token.  
  Only one Refresh Token is issued per user at any given time.   
   
- ### Revocation   
+ ###  Revocation   
  Usage : (POST) {host}/api/revoke 
  Description:  You can revoke the refresh token at any time which will invalidate the accesstokens.   
   
