@@ -58,8 +58,10 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
  
 		Usage : (POST) {host}/api/token/verify  
 		Description: Using this API you can verify if a token is still valid.  
-		
- ##  Other flows 
+	
+	
+ ##  Other flows   
+
 
  ###  Refresh Token  (https://tools.ietf.org/html/rfc6749#page-6)
   
