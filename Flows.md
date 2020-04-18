@@ -94,14 +94,3 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
  Usage : (POST) {host}/api/revoke 
  Description:  You can revoke the refresh token at any time which will invalidate the accesstokens.   
   
- ###  This is also available as a docker container https://registry.hub.docker.com/rramesh1000
-  
- ## Extending   
- 
- Access token:  are generated using the JWT standard by default. This can be swapped with other token specifications by implementing the ITokenService interface. See here https://wesleyhill.co.uk/p/alternatives-to-jwt-tokens/ for alternative formats to JWT. 
- 
- Authorization: is not implemented in this repo, to allow consumers of the code to integrate with other system or extend as required.   
- 
- Data persistence: This implementation uses MSSQL to persist data by default. The data persistence technology can be switched to any alternative by implementing the IDBService interface.
- 
- Encryption: This implementation uses SHA 1 and RNG crypto standards for hashing and encryption. These can be replaced by implementing the IEncryptionService interface.
