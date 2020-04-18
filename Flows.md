@@ -50,7 +50,8 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
         ** Access tokens are short lived between 5 - 10 mins while refresh tokens are long lived 1 to 2 weeks. 
         ** The idea is you use the refresh token to retrieve new access tokens periodically (E.g. every 15 mins).  
 
-	### Verify Token:   
+	
+### Verify Token:   
 		
    (D)  The authorization server authenticates the client and validates
         the authorization grant, and if valid, issues an access token.
@@ -60,9 +61,10 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
 		
  ##  Other flows 
 
- ###  Refresh Token   (https://tools.ietf.org/html/rfc6749#page-6)
- 
- +--------+                                           +---------------+
+ ###  Refresh Token  (https://tools.ietf.org/html/rfc6749#page-6)
+  
+
+  +--------+                                           +---------------+
   |        |--(A)------- Authorization Grant --------->|               |
   |        |                                           |               |
   |        |<-(B)----------- Access Token -------------|               |
@@ -90,5 +92,5 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
   
  ###  Revocation   
  Usage : (POST) {host}/api/revoke 
- Description:  You can revoke the refresh token at any time which will invalidate the accesstokens.   
+ Description:  You can revoke the refresh token at any time which will invalidate the access tokens.   
   
