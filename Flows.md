@@ -1,3 +1,17 @@
+##  Preflows  
+
+###  Register Resource Owners (Users)  
+
+Before resource owners can use OAuth Service to approve third parties they will need to be registered with the OAuth service. Use the Register User API to register users.
+
+POST {{host}}/register/user
+
+
+###  Register clients   
+
+Before clients can use the OAuth Service to approve third parties they will need to be registered with the OAuth service. 
+
+
 ##  OAuth 2.0 flows  
 
 Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
