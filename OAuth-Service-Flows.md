@@ -1,4 +1,4 @@
-These flows will help explain how to use OAuth and the specific API and endpoints to use for each of the calls.
+These flows will help explain how to use OAuth Service and the specific API and endpoints to use for each of the calls.
 
 ##  Preflows  
 
