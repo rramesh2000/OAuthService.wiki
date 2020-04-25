@@ -6,11 +6,11 @@ Before resource owners can use OAuth Service to approve third parties they will 
 
 POST {{host}}/register/user
 
-
 ###  Register clients   
 
-Before clients can use the OAuth Service to approve third parties they will need to be registered with the OAuth service. 
+Before clients can use the OAuth Service to approve third parties they will need to be registered with the OAuth service. Use the Register Client API to register clients.
 
+POST {{host}}/register/client
 
 ##  OAuth 2.0 flows  
 
@@ -34,37 +34,33 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
      |        |<-(F)--- Protected Resource ---|               |
      +--------+                               +---------------+
 
+###  (A)- Authorization Request  
+  
+The client directs the resource owner (user) to OAuth Service where the resource owner is presented with a login screen. Resource owner enters his/her credentials and identifies themselves. The resource owner is then presented with an approval screen displaying the scope. The resource owner approves that request.
 
-  ###  Register User   
-	  
-  (A)  	The client requests authorization from the resource owner.  The
-        authorization request can be made directly to the resource owner
-        (as shown), or preferably indirectly via the authorization
-        server as an intermediary.   
+GET https://{{host}}/auth?Response_Type=code&Client_Id=A12D3F38-89BB-42DB-925C-7D78D864C7E3&Client_Secret=bZGfydENxGcU6xH97CNpgV7MI337wR07YAjG2uwjgIA=&Redirect_Uri=REDIRECT_URI&Scope=photos&State=1234zyx
 
-		Usage: (POST) {host}/api/register/user    
-		Description: Using this API you can register new users. This API accepts a username and password then returns a full User.  
+{{host}} - This is the OAuth Service
+ 
+(B)-- Authorization Grant
 
+After the resource owner approves OAuth Service sends an authorization_code to the client using the Redirect_Uri from the previous step. 
 
-   (B)  The client receives an authorization grant, which is a
-        credential representing the resource owner's authorization,
-        expressed using one of four grant types defined in this
-        specification or using an extension grant type.  The
-        authorization grant type depends on the method used by the
-        client to request authorization and the types supported by the
-        authorization server.
+(C)-- Authorization Grant 
 
-###  Login User   
-		
-   (C)  The client requests an access token by authenticating with the
-        authorization server and presenting the authorization grant.
-				
-        Usage : (POST) {host}/api/token  
-        Description: Using this API with a username and password in the request you can get an access token and refresh token.  
-        ** Access tokens are short lived between 5 - 10 mins while refresh tokens are long lived 1 to 2 weeks. 
-        ** The idea is you use the refresh token to retrieve new access tokens periodically (E.g. every 15 mins).  
+The client will exchange the code for an access_Token and a refresh_token from OAuth Service. 
+Use the Get AccessToken API.  
 
-	
+POST {{host}}/token
+
+(D)-- Access Token
+
+OAuth Service sends the access_Token and a refresh_token to the client 
+
+(E)-- Access Token
+
+The client uses the  access_Token to retrieve a resource from the resource server.
+
 ### Verify Token:   
 		
    (D)  The authorization server authenticates the client and validates
