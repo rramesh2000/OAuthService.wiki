@@ -4,7 +4,12 @@ These flows will help explain how to use OAuth Service and the specific API and 
 
 ##  Third party flows  
 
-Use third party flows when you want to allow access to third party applications and systems to resources. 
+Use third party flows when you want to allow access to third party applications and systems to resources. You will need the following to implement third party access.
+  
+* Preflows   
+* OAuth 2.0 flows
+* Other Flows
+
 
 ###  Preflows   
 
@@ -42,30 +47,32 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
      |        |<-(F)--- Protected Resource ---|               |
      +--------+                               +---------------+
 
-#####  (A)- Authorization Request    
+####  (A)- Authorization Request    
   
 The client directs the resource owner (user) to OAuth Service where the resource owner is presented with a login screen. Resource owner enters his/her credentials and identifies themselves. The resource owner is then presented with an approval screen displaying the scope. The resource owner approves that request.
 
 ` GET {{host}}/auth?Response_Type=code&Client_Id=A12D3F38-89BB-42DB-925C-7D78D864C7E3&Client_Secret=bZGfydENxGcU6xH97CNpgV7MI337wR07YAjG2uwjgIA=&Redirect_Uri=REDIRECT_URI&Scope=photos&State=1234zyx`
 
-#####  (B)-- Authorization Grant  
+####  (B)-- Authorization Grant  
 
 After the resource owner approves OAuth Service sends an authorization_code to the client using the Redirect_Uri from the previous step. 
 
-#####  (C)-- Authorization Grant   
+####  (C)-- Authorization Grant   
 
 The client will exchange the code for an access_Token and a refresh_token from OAuth Service. 
 Use the Get AccessToken API.  
 
 ` POST  {{host}}/token`
 
-#####  (D)-- Access Token  
+####  (D)-- Access Token  
 
 OAuth Service sends the access_Token and a refresh_token to the client 
 
-#####  (E)-- Access Token  
+####  (E)-- Access Token  
 
 The client uses the access_Token to retrieve a resource from the resource server.
+
+### Other Flows
 
 ####  Verify Token:   
 
