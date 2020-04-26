@@ -2,6 +2,8 @@ These flows will help explain how to use OAuth Service and the specific API and 
 
 ##  Third party flows  
 
+**  `{{host}} - This is the OAuth Service`
+
 ###  Preflows   
 
 ####  Register Resource Owners (Users)   
@@ -38,37 +40,36 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
      |        |<-(F)--- Protected Resource ---|               |
      +--------+                               +---------------+
 
-####  (A)- Authorization Request    
+#####  (A)- Authorization Request    
   
 The client directs the resource owner (user) to OAuth Service where the resource owner is presented with a login screen. Resource owner enters his/her credentials and identifies themselves. The resource owner is then presented with an approval screen displaying the scope. The resource owner approves that request.
 
-`GET https://{{host}}/auth?Response_Type=code&Client_Id=A12D3F38-89BB-42DB-925C-7D78D864C7E3&Client_Secret=bZGfydENxGcU6xH97CNpgV7MI337wR07YAjG2uwjgIA=&Redirect_Uri=REDIRECT_URI&Scope=photos&State=1234zyx`
+` GET {{host}}/auth?Response_Type=code&Client_Id=A12D3F38-89BB-42DB-925C-7D78D864C7E3&Client_Secret=bZGfydENxGcU6xH97CNpgV7MI337wR07YAjG2uwjgIA=&Redirect_Uri=REDIRECT_URI&Scope=photos&State=1234zyx`
 
-`{{host}} - This is the OAuth Service`
  
-####  (B)-- Authorization Grant  
+#####  (B)-- Authorization Grant  
 
 After the resource owner approves OAuth Service sends an authorization_code to the client using the Redirect_Uri from the previous step. 
 
-####  (C)-- Authorization Grant   
+#####  (C)-- Authorization Grant   
 
 The client will exchange the code for an access_Token and a refresh_token from OAuth Service. 
 Use the Get AccessToken API.  
 
-POST {{host}}/token
+` POST {{host}}/token`
 
-####  (D)-- Access Token  
+#####  (D)-- Access Token  
 
 OAuth Service sends the access_Token and a refresh_token to the client 
 
-####  (E)-- Access Token  
+#####  (E)-- Access Token  
 
 The client uses the access_Token to retrieve a resource from the resource server.
 
 ####  Verify Token:   
 
 The resource server verifies the token provided by the client. Use the Verify Token API 
-`  (POST) {host}/api/token/verify  `
+`  POST {{host}}/api/token/verify  `
 
 ####  Refresh Token           
 
@@ -78,6 +79,6 @@ The Access Token is meant to have a short time to live usually between 5 and 10 
 
 Occasionally you want to log the person out or stop the authorization that allows the client access to the resource. Use the Refresh Token revocation API to do this. 
 
-` (POST) {host}/api/revoke `
+` POST {{host}}/api/revoke `
 
   
