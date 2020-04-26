@@ -1,8 +1,10 @@
 These flows will help explain how to use OAuth Service and the specific API and endpoints to use for each of the calls.   
 
+**  `{{host}} - This is the OAuth Service`
+
 ##  Third party flows  
 
-**  `{{host}} - This is the OAuth Service`
+Use third party flows when you want to allow access to third party applications and systems to resources. 
 
 ###  Preflows   
 
