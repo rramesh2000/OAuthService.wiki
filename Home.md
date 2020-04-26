@@ -36,7 +36,7 @@ Install Docker
 All API's are exposed via a Swagger documentation tool at this endpoint {host}/swagger/index.html.  
 Also in the source code is a test folder that contains Postman environment and collection files that you can use with Postman.
  
-To get an understanding of which API's to use for the various OAuth2.0 flows see [Flows](https://github.com/rramesh2000/OAuthService/wiki/Flows) 
+To get an understanding of which API's to use for the various OAuth2.0 flows see [Flows](https://github.com/rramesh2000/OAuthService/wiki/OAuth-Service-Flows) 
 
 ###  This is also available as a docker container https://registry.hub.docker.com/rramesh1000
   
