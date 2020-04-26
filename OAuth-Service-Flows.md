@@ -20,7 +20,7 @@ Before clients can use the OAuth Service to approve third parties they will need
 
 `POST {{host}}/register/client`
 
-####  OAuth 2.0 flows   
+###  OAuth 2.0 flows   
 
 Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
 
