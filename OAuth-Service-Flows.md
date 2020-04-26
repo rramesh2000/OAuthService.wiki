@@ -2,7 +2,7 @@ These flows will help explain how to use OAuth Service and the specific API and 
 
 **  `{{host}} - This is the OAuth Service`
 
-##  Third party flows  
+##  Granting third party access  
 
 Use third party flows when you want to allow access to third party applications and systems to resources. You will need the following to implement third party access.
   
