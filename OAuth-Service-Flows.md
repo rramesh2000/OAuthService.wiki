@@ -1,20 +1,22 @@
-These flows will help explain how to use OAuth Service and the specific API and endpoints to use for each of the calls.
+These flows will help explain how to use OAuth Service and the specific API and endpoints to use for each of the calls.   
 
-##  Preflows  
+##  Third party flows  
 
-###  Register Resource Owners (Users)  
+###  Preflows   
+
+####  Register Resource Owners (Users)   
 
 Before resource owners can use OAuth Service to approve third parties they will need to be registered with the OAuth service. Use the Register User API to register users.
 
-POST {{host}}/register/user
+`POST {{host}}/register/user`
 
-###  Register clients   
+####  Register clients    
 
 Before clients can use the OAuth Service to approve third parties they will need to be registered with the OAuth service. Use the Register Client API to register clients.
 
-POST {{host}}/register/client
+`POST {{host}}/register/client`
 
-##  OAuth 2.0 flows  
+####  OAuth 2.0 flows   
 
 Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
 
@@ -36,51 +38,46 @@ Protocol Flow (https://tools.ietf.org/html/rfc6749#page-6)
      |        |<-(F)--- Protected Resource ---|               |
      +--------+                               +---------------+
 
-###  (A)- Authorization Request  
+####  (A)- Authorization Request    
   
 The client directs the resource owner (user) to OAuth Service where the resource owner is presented with a login screen. Resource owner enters his/her credentials and identifies themselves. The resource owner is then presented with an approval screen displaying the scope. The resource owner approves that request.
 
-GET https://{{host}}/auth?Response_Type=code&Client_Id=A12D3F38-89BB-42DB-925C-7D78D864C7E3&Client_Secret=bZGfydENxGcU6xH97CNpgV7MI337wR07YAjG2uwjgIA=&Redirect_Uri=REDIRECT_URI&Scope=photos&State=1234zyx
+`GET https://{{host}}/auth?Response_Type=code&Client_Id=A12D3F38-89BB-42DB-925C-7D78D864C7E3&Client_Secret=bZGfydENxGcU6xH97CNpgV7MI337wR07YAjG2uwjgIA=&Redirect_Uri=REDIRECT_URI&Scope=photos&State=1234zyx`
 
-{{host}} - This is the OAuth Service
+`{{host}} - This is the OAuth Service`
  
-(B)-- Authorization Grant
+####  (B)-- Authorization Grant  
 
 After the resource owner approves OAuth Service sends an authorization_code to the client using the Redirect_Uri from the previous step. 
 
-(C)-- Authorization Grant 
+####  (C)-- Authorization Grant   
 
 The client will exchange the code for an access_Token and a refresh_token from OAuth Service. 
 Use the Get AccessToken API.  
 
 POST {{host}}/token
 
-(D)-- Access Token
+####  (D)-- Access Token  
 
 OAuth Service sends the access_Token and a refresh_token to the client 
 
-(E)-- Access Token
+####  (E)-- Access Token  
 
-The client uses the  access_Token to retrieve a resource from the resource server.
+The client uses the access_Token to retrieve a resource from the resource server.
 
-### Verify Token:   
-		
-   (D)  The authorization server authenticates the client and validates
-        the authorization grant, and if valid, issues an access token.
- 
-		Usage : (POST) {host}/api/token/verify  
-		Description: Using this API you can verify if a token is still valid.  
-	
-	
-##  Other flows   
+####  Verify Token:   
 
-### Refresh Token          
+The resource server verifies the token provided by the client. Use the Verify Token API 
+`  (POST) {host}/api/token/verify  `
 
- Usage : (POST) {host}/api/token/refresh   
- Description: Using this API you can provide an existing refresh token and retrieve a new refresh token and access token.  
- Only one Refresh Token is issued per user at any given time.   
+####  Refresh Token           
+
+The Access Token is meant to have a short time to live usually between 5 and 10 mins. The client uses the refresh token to periodically get new Access Tokens. Use (POST) {host}/api/token/refresh API to get new Access and Refresh tokens.
   
- ###  Revocation   
- Usage : (POST) {host}/api/revoke 
- Description:  You can revoke the refresh token at any time which will invalidate the access tokens.   
+####   Revocation   
+
+Occasionally you want to log the person out or stop the authorization that allows the client access to the resource. Use the Refresh Token revocation API to do this. 
+
+` (POST) {host}/api/revoke `
+
   
