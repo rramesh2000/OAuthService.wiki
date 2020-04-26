@@ -46,7 +46,6 @@ The client directs the resource owner (user) to OAuth Service where the resource
 
 ` GET {{host}}/auth?Response_Type=code&Client_Id=A12D3F38-89BB-42DB-925C-7D78D864C7E3&Client_Secret=bZGfydENxGcU6xH97CNpgV7MI337wR07YAjG2uwjgIA=&Redirect_Uri=REDIRECT_URI&Scope=photos&State=1234zyx`
 
- 
 #####  (B)-- Authorization Grant  
 
 After the resource owner approves OAuth Service sends an authorization_code to the client using the Redirect_Uri from the previous step. 
@@ -56,7 +55,7 @@ After the resource owner approves OAuth Service sends an authorization_code to t
 The client will exchange the code for an access_Token and a refresh_token from OAuth Service. 
 Use the Get AccessToken API.  
 
-` POST {{host}}/token`
+` POST  {{host}}/token`
 
 #####  (D)-- Access Token  
 
@@ -69,12 +68,14 @@ The client uses the access_Token to retrieve a resource from the resource server
 ####  Verify Token:   
 
 The resource server verifies the token provided by the client. Use the Verify Token API 
-`  POST {{host}}/api/token/verify  `
+`  POST  {{host}}/api/token/verify  `
 
 ####  Refresh Token           
 
-The Access Token is meant to have a short time to live usually between 5 and 10 mins. The client uses the refresh token to periodically get new Access Tokens. Use (POST) {host}/api/token/refresh API to get new Access and Refresh tokens.
+The Access Token is meant to have a short time to live usually between 5 and 10 mins. The client uses the refresh token to periodically get new Access Tokens. Use Refresh Token API to get new Access and Refresh tokens.
   
+` POST {{host}}/token/refresh`
+
 ####   Revocation   
 
 Occasionally you want to log the person out or stop the authorization that allows the client access to the resource. Use the Refresh Token revocation API to do this. 
